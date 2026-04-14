@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>الاختبار الشامل - علم الأصول (الدلالات)</title>
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 
@@ -52,32 +51,46 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
         }
 
-        /* القائمة العلوية للتنقل */
-        .nav-pills {
-            display: flex;
-            overflow-x: auto;
-            gap: 0.5rem;
-            padding: 0.5rem;
-            scrollbar-width: none;
+        /* القائمة المنسدلة للتنقل */
+        .custom-select-wrapper {
+            position: relative;
+            width: 100%;
         }
-        .nav-pills::-webkit-scrollbar { display: none; }
-        
-        .pill-btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 9999px;
-            font-weight: bold;
-            white-space: nowrap;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            background: rgba(128, 128, 128, 0.2);
+        .custom-select {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem; /* padding for the arrow on the left in RTL */
+            border-radius: 1rem;
+            border: 2px solid rgba(0,0,0,0.1);
+            background-color: var(--surface);
             color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
-        .pill-btn.active {
-            background: var(--accent);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            transform: scale(1.05);
+        .custom-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(7, 67, 68, 0.2);
         }
-        html.dark .pill-btn.active { color: #111827; }
+        html.dark .custom-select {
+            border-color: rgba(255,255,255,0.2);
+        }
+        html.dark .custom-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        .custom-select-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--accent);
+        }
 
         /* تأثير الظهور (Animation) */
         .animate-fade-in {
@@ -96,21 +109,21 @@
         .tree-list:not(.root-list)::before {
             content: '';
             position: absolute;
-            top: 0; bottom: 0; right: 1rem;
+            top: 0; bottom: 0; right: 0.75rem;
             width: 2px;
             background: rgba(128, 128, 128, 0.3);
             border-radius: 2px;
         }
         .tree-node {
             position: relative;
-            margin-top: 0.75rem;
-            margin-bottom: 0.75rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
         }
         .tree-node::before {
             content: '';
             position: absolute;
-            top: 1.25rem; right: -1rem;
-            width: 1rem; height: 2px;
+            top: 1.25rem; right: -0.75rem;
+            width: 0.75rem; height: 2px;
             background: rgba(128, 128, 128, 0.3);
             border-radius: 2px;
         }
@@ -119,32 +132,37 @@
         .tree-content {
             display: inline-flex;
             align-items: center;
-            padding: 0.6rem 1.25rem;
+            padding: 0.6rem 1rem;
             border-radius: 0.75rem;
             font-weight: 700;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             position: relative;
             z-index: 2;
             transition: background-color 0.2s;
+            width: 100%;
+            line-height: 1.4;
         }
         
         .toggle-icon {
             display: inline-block;
-            width: 20px;
+            width: 24px;
             text-align: center;
             transition: transform 0.3s ease;
+            flex-shrink: 0;
         }
 
         /* البطاقات ثلاثية الأبعاد */
         .flip-card {
             perspective: 1000px;
-            height: 320px;
+            min-height: 320px;
+            height: auto;
             width: 100%;
             cursor: pointer;
         }
         .flip-card-inner {
             position: relative;
             width: 100%; height: 100%;
+            min-height: 320px;
             transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
             transform-style: preserve-3d;
         }
@@ -153,19 +171,19 @@
             position: absolute; width: 100%; height: 100%;
             backface-visibility: hidden;
             display: flex; align-items: center; justify-content: center;
-            padding: 2rem; border-radius: 1.5rem;
+            padding: 1.5rem; border-radius: 1.5rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             text-align: center; border: 2px solid rgba(0,0,0,0.05);
         }
         .flip-card-front {
             background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255,255,255,0.9) 100%);
-            font-size: 1.35rem; font-weight: 900; color: var(--accent);
+            font-size: 1.25rem; font-weight: 900; color: var(--accent);
             line-height: 1.6;
         }
         .flip-card-back {
             background: var(--accent); color: #ffffff;
             transform: rotateY(180deg);
-            font-size: 1.2rem; font-weight: bold; line-height: 1.8;
+            font-size: 1.15rem; font-weight: bold; line-height: 1.8;
             overflow-y: auto;
         }
         html.dark .flip-card-front { background: #374151; color: var(--accent); }
@@ -195,6 +213,7 @@
         .opt-btn {
             background: rgba(255,255,255,0.6);
             border: 2px solid transparent; color: var(--text-main);
+            width: 100%;
         }
         html.dark .opt-btn { background: rgba(0,0,0,0.3); }
         .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(255,255,255,0.9); }
@@ -217,40 +236,41 @@
 </head>
 <body>
 
-    <div class="max-w-4xl mx-auto p-4 md:p-6" id="app-container" style="font-size: 18px;">
+    <div class="max-w-4xl mx-auto p-3 md:p-6" id="app-container" style="font-size: 18px;">
         
-        <!-- الهيدر وأدوات التحكم -->
-        <div class="glass-panel p-4 mb-6 flex justify-between items-center">
-            <h1 class="text-2xl font-black" style="color: var(--accent)">الدلالات في علم الأصول</h1>
-            <div class="flex gap-2">
-                <button id="btn-font-up" class="p-2 rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">A+</button>
-                <button id="btn-font-down" class="p-2 rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">A-</button>
-                <button id="btn-theme" class="p-2 rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">🌙</button>
+        <div class="glass-panel p-4 mb-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-black" style="color: var(--accent)">أصول الدلالات</h1>
+            <div class="flex gap-2 shrink-0">
+                <button id="btn-font-up" class="w-10 h-10 flex items-center justify-center rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">A+</button>
+                <button id="btn-font-down" class="w-10 h-10 flex items-center justify-center rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">A-</button>
+                <button id="btn-theme" class="w-10 h-10 flex items-center justify-center rounded-lg bg-black/10 dark:bg-white/10 font-bold hover:bg-black/20 transition">🌙</button>
             </div>
         </div>
 
-        <!-- أزرار التنقل بين الأقسام -->
-        <div class="nav-pills mb-6" id="nav-tabs">
-            <button class="pill-btn active" data-tab="mindmap">الخريطة الشجرية</button>
-            <button class="pill-btn" data-tab="cards">البطاقات (35)</button>
-            <button class="pill-btn" data-tab="tf">صواب وخطأ (45)</button>
-            <button class="pill-btn" data-tab="mcq">اختياري (40)</button>
-            <button class="pill-btn" data-tab="fill">الفراغات (30)</button>
-            <button class="pill-btn" data-tab="comp">المقارنات (15)</button>
+        <div class="mb-6 z-10 relative">
+            <label for="section-select" class="block text-sm font-bold mb-2 opacity-80 px-2">الرجاء اختيار قسم الاختبار:</label>
+            <div class="custom-select-wrapper">
+                <select id="section-select" class="custom-select">
+                    <option value="mindmap">الخريطة الشجرية</option>
+                    <option value="cards">البطاقات (35)</option>
+                    <option value="tf">صواب وخطأ (45)</option>
+                    <option value="mcq">اختياري (40)</option>
+                    <option value="fill">الفراغات (30)</option>
+                    <option value="comp">المقارنات (15)</option>
+                </select>
+                <div class="custom-select-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+            </div>
         </div>
 
-        <!-- منطقة المحتوى الديناميكي -->
-        <div id="content-area" class="glass-panel p-6 min-h-[400px]">
-            <!-- سيتم حقن المحتوى هنا بواسطة جافاسكريبت -->
-        </div>
+        <div id="content-area" class="glass-panel p-4 md:p-6 min-h-[400px]">
+            </div>
 
     </div>
 
-    <!-- ==========================================
-         JAVASCRIPT - Vanilla JS
-         ========================================== -->
     <script>
-        // 1. قاعدة البيانات الشاملة المحدثة والموسعة بنسبة 100%
+        // 1. قاعدة البيانات الشاملة המحدثة والموسعة بنسبة 100% (باقية كما هي تماماً)
         const DB = {
             mindmapTree: [
                 {
@@ -565,7 +585,7 @@
         const DOM = {
             app: document.getElementById('app-container'),
             content: document.getElementById('content-area'),
-            tabs: document.querySelectorAll('.pill-btn'),
+            sectionSelect: document.getElementById('section-select'),
             btnFontUp: document.getElementById('btn-font-up'),
             btnFontDown: document.getElementById('btn-font-down'),
             btnTheme: document.getElementById('btn-theme')
@@ -579,14 +599,12 @@
             DOM.btnFontUp.addEventListener('click', () => changeFont(2));
             DOM.btnFontDown.addEventListener('click', () => changeFont(-2));
             
-            DOM.tabs.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    DOM.tabs.forEach(b => b.classList.remove('active'));
-                    e.target.classList.add('active');
-                    State.tab = e.target.dataset.tab;
-                    renderTab();
-                });
+            // الاستماع لتغيير القائمة المنسدلة
+            DOM.sectionSelect.addEventListener('change', (e) => {
+                State.tab = e.target.value;
+                renderTab();
             });
+            
             renderTab();
         }
 
@@ -635,16 +653,16 @@
             let msg = perc > 85 ? 'ممتاز جداً! نتيجة مبهرة 🌟' : (perc >= 50 ? 'جيد، استمر في المراجعة 👍' : 'تحتاج إلى إعادة مراجعة الدرس 📚');
             return `
                 <div class="text-center py-10 flex flex-col items-center">
-                    <div class="text-7xl mb-4">🏆</div>
-                    <h2 class="text-3xl font-black mb-2 text-[color:var(--accent)]">تم إنجاز قسم ${title}</h2>
-                    <p class="text-xl mb-8 opacity-80">${msg}</p>
+                    <div class="text-5xl md:text-7xl mb-4">🏆</div>
+                    <h2 class="text-2xl md:text-3xl font-black mb-2 text-[color:var(--accent)]">تم إنجاز قسم ${title}</h2>
+                    <p class="text-lg md:text-xl mb-8 opacity-80">${msg}</p>
                     
-                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-8 mb-8 inline-block shadow-sm">
-                        <div class="text-6xl font-black text-[color:var(--accent)] mb-2">${score} <span class="text-2xl text-gray-500">/ ${total}</span></div>
+                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-2xl p-6 md:p-8 mb-8 w-full max-w-sm shadow-sm mx-auto">
+                        <div class="text-5xl md:text-6xl font-black text-[color:var(--accent)] mb-2">${score} <span class="text-xl md:text-2xl text-gray-500">/ ${total}</span></div>
                         <div class="text-lg font-bold opacity-75">النسبة: ${perc}%</div>
                     </div>
                     
-                    <button class="action-btn max-w-xs" onclick="window.restartQuiz('${tabKey}')">
+                    <button class="action-btn max-w-xs mx-auto" onclick="window.restartQuiz('${tabKey}')">
                         <svg class="w-6 h-6 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         إعادة الاختبار
                     </button>
@@ -674,7 +692,7 @@
         function buildTreeHTML(node, level = 0) {
             const hasChildren = node.children && node.children.length > 0;
             const colorClass = levelColors[Math.min(level, levelColors.length - 1)];
-            const toggleIcon = hasChildren ? `<span class="toggle-icon inline-block ml-2 text-sm">▼</span>` : '';
+            const toggleIcon = hasChildren ? `<span class="toggle-icon inline-block ml-1 text-sm">▼</span>` : '';
             const pointerClass = hasChildren ? 'cursor-pointer' : 'cursor-default';
 
             let html = `<li class="tree-node">`;
@@ -683,12 +701,12 @@
                 <div class="tree-content ${colorClass} ${pointerClass}" 
                      ${hasChildren ? `onclick="window.toggleNode(this)"` : ''}>
                     ${toggleIcon}
-                    <span>${node.title}</span>
+                    <span class="flex-1">${node.title}</span>
                 </div>
             `;
 
             if (hasChildren) {
-                html += `<ul class="tree-list pr-8 mt-2 transition-all">`;
+                html += `<ul class="tree-list pr-4 md:pr-8 mt-2 transition-all">`;
                 node.children.forEach(child => { html += buildTreeHTML(child, level + 1); });
                 html += `</ul>`;
             }
@@ -701,8 +719,8 @@
             DB.mindmapTree.forEach(node => { treeHTML += buildTreeHTML(node, 0); });
             treeHTML += `</ul>`;
             return `
-                <h2 class="text-2xl font-black mb-6 text-center text-[color:var(--accent)]">الخريطة الذهنية (قابلة للطي والتوسعة)</h2>
-                <div class="overflow-x-auto pb-4">${treeHTML}</div>
+                <h2 class="text-xl md:text-2xl font-black mb-4 md:mb-6 text-center text-[color:var(--accent)]">الخريطة الذهنية</h2>
+                <div class="overflow-x-hidden pb-4">${treeHTML}</div>
             `;
         }
 
@@ -711,14 +729,14 @@
             const data = DB.cards[State.cardsIdx];
             return `
                 ${getProgressBar(State.cardsIdx, DB.cards.length)}
-                <div class="flip-card mt-8" id="action-flip">
+                <div class="flip-card mt-6 md:mt-8" id="action-flip">
                     <div class="flip-card-inner ${State.cardsFlipped ? 'rotate-y-180' : ''}" style="transform: ${State.cardsFlipped ? 'rotateY(180deg)' : 'none'}">
                         <div class="flip-card-front">${data.q}</div>
                         <div class="flip-card-back">${data.a}</div>
                     </div>
                 </div>
-                <div class="flex justify-center mt-10">
-                    <button class="action-btn max-w-xs" id="btn-next">التالي ➔</button>
+                <div class="flex justify-center mt-8 md:mt-10">
+                    <button class="action-btn max-w-xs mx-auto" id="btn-next">التالي ➔</button>
                 </div>
             `;
         }
@@ -735,14 +753,14 @@
             }
             return `
                 ${getProgressBar(State.tfIdx, DB.tf.length)}
-                <h3 class="text-xl font-bold text-center mt-10 mb-8 leading-loose">${data.q}</h3>
-                <div class="grid grid-cols-2 gap-4">
+                <h3 class="text-lg md:text-xl font-bold text-center mt-6 md:mt-10 mb-6 md:mb-8 leading-loose">${data.q}</h3>
+                <div class="flex flex-col md:flex-row gap-4">
                     <button class="opt-btn p-4 rounded-xl font-bold text-lg ${State.tfSelected === true ? 'selected' : ''}" data-val="true">✅ صواب</button>
                     <button class="opt-btn p-4 rounded-xl font-bold text-lg ${State.tfSelected === false ? 'selected' : ''}" data-val="false">❌ خطأ</button>
                 </div>
                 ${msgHTML}
                 <div class="flex justify-center mt-8">
-                    <button class="action-btn max-w-xs" id="btn-next" ${!State.tfChecked ? 'disabled' : ''}>
+                    <button class="action-btn max-w-xs mx-auto" id="btn-next" ${!State.tfChecked ? 'disabled' : ''}>
                         ${State.tfIdx === DB.tf.length - 1 ? 'إنهاء الاختبار' : 'التالي ➔'}
                     </button>
                 </div>
@@ -763,10 +781,10 @@
             }).join('');
             return `
                 ${getProgressBar(State.mcqIdx, DB.mcq.length)}
-                <h3 class="text-xl font-bold mt-8 mb-8 leading-loose">${data.q}</h3>
+                <h3 class="text-lg md:text-xl font-bold mt-6 md:mt-8 mb-6 md:mb-8 leading-loose">${data.q}</h3>
                 <div>${optsHTML}</div>
                 <div class="flex justify-center mt-8">
-                    <button class="action-btn max-w-xs" id="btn-next" ${!State.mcqChecked ? 'disabled' : ''}>
+                    <button class="action-btn max-w-xs mx-auto" id="btn-next" ${!State.mcqChecked ? 'disabled' : ''}>
                          ${State.mcqIdx === DB.mcq.length - 1 ? 'إنهاء الاختبار' : 'التالي ➔'}
                     </button>
                 </div>
@@ -776,7 +794,7 @@
         function renderFill() {
             if (State.fillIdx >= DB.fill.length) return renderFinishScreen('املأ الفراغ', State.fillScore, DB.fill.length, 'fill');
             const data = DB.fill[State.fillIdx];
-            const textHTML = data.text.replace('______', `<span class="inline-block border-b-4 border-[color:var(--accent)] w-20 mx-2 text-center text-sm align-middle h-8"></span>`);
+            const textHTML = data.text.replace('______', `<span class="inline-block border-b-4 border-[color:var(--accent)] w-16 md:w-20 mx-1 md:mx-2 text-center text-sm align-middle h-8"></span>`);
             let msgHTML = '';
             if(State.fillChecked) {
                 const isCorrect = State.fillVal.trim() === data.ans;
@@ -786,12 +804,12 @@
             }
             return `
                 ${getProgressBar(State.fillIdx, DB.fill.length)}
-                <div class="text-xl font-bold text-center mt-8 mb-8 leading-loose bg-black/5 dark:bg-white/5 p-6 rounded-2xl">${textHTML}</div>
+                <div class="text-lg md:text-xl font-bold text-center mt-6 md:mt-8 mb-6 md:mb-8 leading-loose bg-black/5 dark:bg-white/5 p-4 md:p-6 rounded-2xl">${textHTML}</div>
                 <input type="text" id="fill-input" class="input-stylish text-center" placeholder="اكتب الكلمة المفقودة هنا..." value="${State.fillVal}">
                 ${msgHTML}
                 ${!State.fillChecked ? `<button class="action-btn bg-orange-500 mt-6" id="btn-check">تحقق من الإجابة</button>` : ''}
                 <div class="flex justify-center mt-8">
-                    <button class="action-btn max-w-xs" id="btn-next" ${!State.fillChecked ? 'disabled' : ''}>
+                    <button class="action-btn max-w-xs mx-auto" id="btn-next" ${!State.fillChecked ? 'disabled' : ''}>
                         ${State.fillIdx === DB.fill.length - 1 ? 'إنهاء الاختبار' : 'التالي ➔'}
                     </button>
                 </div>
@@ -804,25 +822,26 @@
             let ansHTML = '';
             if (State.compChecked) {
                 ansHTML = `
-                    <div class="grid grid-cols-2 gap-4 mt-6 animate-fade-in">
-                        <div class="p-4 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 rounded-xl font-bold text-sm shadow-inner text-center leading-relaxed">${data.aa}</div>
-                        <div class="p-4 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 rounded-xl font-bold text-sm shadow-inner text-center leading-relaxed">${data.ab}</div>
+                    <div class="flex flex-col md:grid md:grid-cols-2 gap-4 mt-6 animate-fade-in">
+                        <div class="p-4 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 rounded-xl font-bold text-sm shadow-inner text-center leading-relaxed"><span class="block text-xs mb-1 opacity-70">${data.a}</span>${data.aa}</div>
+                        <div class="p-4 bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 rounded-xl font-bold text-sm shadow-inner text-center leading-relaxed"><span class="block text-xs mb-1 opacity-70">${data.b}</span>${data.ab}</div>
                     </div>
                 `;
             }
             return `
                 ${getProgressBar(State.compIdx, DB.comp.length)}
-                <h3 class="text-xl font-black text-center mt-8 mb-8">${data.t}</h3>
-                <div class="grid grid-cols-2 gap-4 mb-4">
+                <h3 class="text-lg md:text-xl font-black text-center mt-6 md:mt-8 mb-6 md:mb-8">${data.t}</h3>
+                <div class="flex flex-col md:grid md:grid-cols-2 gap-4 mb-4">
                     <div class="p-3 bg-[color:var(--accent)] text-white rounded-xl text-center font-bold">${data.a}</div>
-                    <div class="p-3 bg-[color:var(--accent)] text-white rounded-xl text-center font-bold">${data.b}</div>
-                    <textarea class="input-stylish h-24 resize-none text-sm" placeholder="وصف الأول..."></textarea>
-                    <textarea class="input-stylish h-24 resize-none text-sm" placeholder="وصف الثاني..."></textarea>
+                    <textarea class="input-stylish h-24 resize-none text-sm" placeholder="وصف ${data.a}..."></textarea>
+                    
+                    <div class="p-3 bg-[color:var(--accent)] text-white rounded-xl text-center font-bold mt-2 md:mt-0">${data.b}</div>
+                    <textarea class="input-stylish h-24 resize-none text-sm" placeholder="وصف ${data.b}..."></textarea>
                 </div>
                 ${!State.compChecked ? `<button class="action-btn bg-orange-500 mt-2" id="btn-check">أظهر الإجابة النموذجية</button>` : ''}
                 ${ansHTML}
                 <div class="flex justify-center mt-8">
-                    <button class="action-btn max-w-xs" id="btn-next" ${!State.compChecked ? 'disabled' : ''}>
+                    <button class="action-btn max-w-xs mx-auto" id="btn-next" ${!State.compChecked ? 'disabled' : ''}>
                         ${State.compIdx === DB.comp.length - 1 ? 'إنهاء القسم' : 'التالي ➔'}
                     </button>
                 </div>
